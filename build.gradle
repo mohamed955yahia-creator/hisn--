@@ -1,1 +1,8 @@
-plugins { id 'com.android.application' version '8.5.2' apply false }
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.hisn.app'
+    compileSdk 34
+    defaultConfig { applicationId 'com.hisn.app'; minSdk 24; targetSdk 34; versionCode 9; versionName '1.8' }
+    signingConfigs { personal { storeFile file('hisn.keystore'); storePassword 'android'; keyAlias 'hisn'; keyPassword 'android' } }
+    buildTypes { debug { signingConfig signingConfigs.personal } }
+}
